@@ -14,7 +14,7 @@ repos: # Black → isort → Ruff (fix=false) → Pylint
     hooks:
       - id: conventional-pre-commit
         name: Conventional Commits (commit message)
-        stages: [ commit-msg ]
+        stages: [ pre-push, commit-msg ]
         args: [
           "feat", "fix", "refactor", "test", "chore", "docs",
           "perf", "ci", "build", "style", "revert",
@@ -106,7 +106,7 @@ repos: # Black → isort → Ruff (fix=false) → Pylint
   - repo: local
     hooks:
       - id: pyrefly
-        name: Run pyrefly checks
+        name: pyrefly
         entry: uv run pyrefly check
         language: system
         pass_filenames: false
