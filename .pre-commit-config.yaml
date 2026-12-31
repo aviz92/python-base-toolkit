@@ -110,4 +110,4 @@ repos: # Black → isort → Ruff (fix=false) → Pylint
         entry: task infra:lint:pyrefly
         language: system
         pass_filenames: false
-        stages: [post-checkout, post-merge, pre-push]
+        stages: [pre-commit, pre-push]
