@@ -14,7 +14,7 @@ repos: # Black → isort → Ruff (fix=false) → Pylint
     hooks:
       - id: conventional-pre-commit
         name: Conventional Commits (commit message)
-        stages: [ pre-push, commit-msg ]
+        stages: [ commit-msg ]
         args: [
           "feat", "fix", "refactor", "test", "chore", "docs",
           "perf", "ci", "build", "style", "revert",
