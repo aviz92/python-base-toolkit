@@ -35,13 +35,15 @@ def timed_execution_bool(
     expect_true: bool = True,
     pb_description: str = "Executing",
 ) -> bool:
-    return _timed_execution(
-        func=func,
-        timeout=timeout,
-        interval=interval,
-        expect_true=expect_true,
-        pb_description=pb_description,
-        return_result=False,
+    return bool(
+        _timed_execution(
+            func=func,
+            timeout=timeout,
+            interval=interval,
+            expect_true=expect_true,
+            pb_description=pb_description,
+            return_result=False,
+        )
     )
 
 

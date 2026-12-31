@@ -26,7 +26,9 @@ class InstanceManager:
     def __enter__(self) -> "InstanceManager":
         return self
 
-    def __exit__(self, exc_type: type, exc_value: Exception, traceback: object) -> None:
+    def __exit__(
+        self, exc_type: type[BaseException] | None, exc_value: BaseException | None, traceback: object
+    ) -> None:
         self.close_all()
 
 

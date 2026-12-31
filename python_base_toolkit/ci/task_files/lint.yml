@@ -7,3 +7,10 @@ tasks:
       - echo "Running pre-commit hooks on all files..."
       - '"{{.UV_BIN}}" run pre-commit run --all-files'
       - defer: { task: ":infra:deploy:clean" }
+
+  pyrefly:
+      desc: Run pyrefly checks on all files.
+      cmds:
+        - echo "Running pyrefly checks on all files..."
+        - '"{{.UV_BIN}}" run pyrefly check'
+        - defer: { task: ":infra:deploy:clean" }

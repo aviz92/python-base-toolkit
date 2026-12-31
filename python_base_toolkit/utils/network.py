@@ -136,7 +136,7 @@ def check_ping_from_windows(ip_address: str, number_of_ping: int = 4) -> bool:
         return False
 
 
-def check_ping_status(platform: Platform, ip_address: str, number_of_ping: int = 4) -> bool:
+def check_ping_status(platform: str, ip_address: str, number_of_ping: int = 4) -> bool:
     """
     Check the ping status of an IP address based on the operating system platform.
     """

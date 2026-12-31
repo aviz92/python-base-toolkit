@@ -95,4 +95,4 @@ class TestCheckPingStatus:
 
     def test_unsupported_platform_raises(self) -> None:
         with pytest.raises(ValueError, match="Unsupported platform"):
-            check_ping_status("Solaris", "10.0.0.1")  # type: ignore[arg-type]
+            check_ping_status("Solaris", "10.0.0.1")

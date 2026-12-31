@@ -11,7 +11,11 @@ logger = get_logger(LOGGER_NAME)
 
 
 def log_in_format(
-    data: Any, log_level: int = logging.INFO, indent: int = 4, sort_keys: bool = True, default: Callable = None
+    data: Any,
+    log_level: int = logging.INFO,
+    indent: int | None = 4,
+    sort_keys: bool = True,
+    default: Callable[[Any], Any] | None = None,
 ) -> None:
     formatted_data = json.dumps(data, indent=indent, sort_keys=sort_keys, default=default)
 
