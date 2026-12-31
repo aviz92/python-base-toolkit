@@ -10,6 +10,7 @@ class TestTimer:
     def test_context_manager_end_after_start(self) -> None:
         with Timer() as t:
             pass
+        assert t.start_time is not None and t.end_time is not None, "Timer must record both times"
         assert t.end_time >= t.start_time, "end_time must not precede start_time"
 
 

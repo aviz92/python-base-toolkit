@@ -9,7 +9,7 @@ from python_base_toolkit.utils.path_utils import get_project_path_by_file
 logger = get_logger(LOGGER_NAME)
 
 
-def delete_pycache_folder(root_dir: Path = None, ignored_dirs: set = None) -> None:
+def delete_pycache_folder(root_dir: Path | None = None, ignored_dirs: set[str] | None = None) -> None:
     root_dir = Path(root_dir) if root_dir else get_project_path_by_file()
     ignored_dirs = ignored_dirs or {".venv"}
 

@@ -166,7 +166,7 @@ class _FileIO:
             yaml.safe_dump(data, f, allow_unicode=True, **kwargs)
 
     def read_csv(self, filename: str, **kwargs: Any) -> list[dict[str, Any]]:
-        with self.safe_open(filename, "r", newline="") as f:
+        with cast(TextIO, self.safe_open(filename, "r", newline="")) as f:
             reader = csv.DictReader(f, **kwargs)
             return list(reader)
 

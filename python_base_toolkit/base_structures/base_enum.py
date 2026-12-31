@@ -1,6 +1,6 @@
 import json
 from enum import Enum, StrEnum
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 E = TypeVar("E", bound=Enum)
 
@@ -23,7 +23,7 @@ class EnumMixin:
 
     @classmethod
     def to_json(cls) -> str:
-        return json.dumps(cls.to_dict())
+        return json.dumps(cast("type[BaseEnum]", cls).to_dict())
 
     @classmethod
     def names(cls: type[E]) -> list[str]:

@@ -13,16 +13,20 @@ logger = get_logger(LOGGER_NAME)
 class Timer:
     def __init__(self, name: str | None = None) -> None:
         self.name = name
-        self.start_time = None
-        self.end_time = None
-        self.elapsed_time = None
+        self.start_time: float | None = None
+        self.end_time: float | None = None
+        self.elapsed_time: float | None = None
 
     def __enter__(self) -> "Timer":
         self.start_time = time.perf_counter()
         logger.info(f"Timer started for function: {self.name}")
         return self
 
-    def __exit__(self, exc_type: type, exc_value: Exception, exc_traceback: object) -> None:
+    def __exit__(
+        self, exc_type: type[BaseException] | None, exc_value: BaseException | None, exc_traceback: object
+    ) -> None:
+        if self.start_time is None:
+            raise RuntimeError("Timer was stopped before it was started")
         self.end_time = time.perf_counter()
         self.elapsed_time = self.end_time - self.start_time
         logger.info(f"Timer stopped for function: {self.name}")

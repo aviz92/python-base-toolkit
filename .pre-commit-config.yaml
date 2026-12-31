@@ -107,7 +107,7 @@ repos: # Black → isort → Ruff (fix=false) → Pylint
     hooks:
       - id: pyrefly
         name: Run pyrefly checks
-        entry: task infra:pyrefly
+        entry: task infra:lint:pyrefly
         language: system
         pass_filenames: false
         stages: [post-checkout, post-merge, pre-push]
